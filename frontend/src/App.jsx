@@ -2,6 +2,7 @@ import { useState } from "react";
 import DocumentInput from "./components/DocumentInput";
 import Summarize from "./components/Summarize";
 import Quiz from "./components/Quiz";
+import Flashcards from "./components/Flashcards";
 
 const TABS = ["Summarize", "Quiz", "Flashcards"];
 
@@ -36,7 +37,7 @@ function App() {
 
           {activeTab === "Summarize" && <Summarize key={doc.id} documentId={doc.id} />}
           {activeTab === "Quiz" && <Quiz key={doc.id} documentId={doc.id} />}
-          {activeTab === "Flashcards" && <p className="muted">Flashcards UI comes in the next step.</p>}
+          {activeTab === "Flashcards" && <Flashcards key={doc.id} documentId={doc.id} />}
         </section>
       )}
     </main>
