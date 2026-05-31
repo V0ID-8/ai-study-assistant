@@ -1,0 +1,33 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# ---- Environment variables and secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Database ----
+*.db
+*.sqlite3
+
+# ---- Node and frontend build output ----
+node_modules/
+dist/
+dist-ssr/
+
+# ---- Editor and IDE ----
+.vscode/
+.idea/
+*.swp
+
+# ---- OS generated files ----
+Thumbs.db
+.DS_Store
