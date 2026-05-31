@@ -1,11 +1,12 @@
 import { useState } from "react";
 import DocumentInput from "./components/DocumentInput";
 import Summarize from "./components/Summarize";
+import Quiz from "./components/Quiz";
 
 const TABS = ["Summarize", "Quiz", "Flashcards"];
 
 function App() {
-  const [doc, setDoc] = useState(null); // the saved document
+  const [doc, setDoc] = useState(null);
   const [activeTab, setActiveTab] = useState("Summarize");
 
   return (
@@ -34,7 +35,7 @@ function App() {
           </nav>
 
           {activeTab === "Summarize" && <Summarize key={doc.id} documentId={doc.id} />}
-          {activeTab === "Quiz" && <p className="muted">Quiz UI comes in the next step.</p>}
+          {activeTab === "Quiz" && <Quiz key={doc.id} documentId={doc.id} />}
           {activeTab === "Flashcards" && <p className="muted">Flashcards UI comes in the next step.</p>}
         </section>
       )}
