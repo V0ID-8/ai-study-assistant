@@ -9,10 +9,12 @@ from fastapi import FastAPI
 
 from app.core.database import Base, engine
 from app.models.document import Document  # noqa: F401  (registers the table with Base)
+from app.models.quiz import Question, Quiz  # noqa: F401  (registers the tables with Base)
 from app.routers.documents import router as documents_router
+from app.routers.quizzes import router as quizzes_router
 from app.routers.summaries import router as summaries_router
 
-# Create any tables that do not yet exist.
+# Create any tables that do not yet exist (adds quizzes and questions now).
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -23,6 +25,7 @@ app = FastAPI(
 # Register the feature routers.
 app.include_router(documents_router)
 app.include_router(summaries_router)
+app.include_router(quizzes_router)
 
 
 @app.get("/")
