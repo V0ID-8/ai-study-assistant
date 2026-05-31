@@ -10,9 +10,9 @@ from fastapi import FastAPI
 from app.core.database import Base, engine
 from app.models.document import Document  # noqa: F401  (registers the table with Base)
 from app.routers.documents import router as documents_router
+from app.routers.summaries import router as summaries_router
 
-# Create any tables that do not yet exist. The model import above must
-# run first so the table is registered with Base before this line.
+# Create any tables that do not yet exist.
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -20,8 +20,9 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# Register the documents routes.
+# Register the feature routers.
 app.include_router(documents_router)
+app.include_router(summaries_router)
 
 
 @app.get("/")
