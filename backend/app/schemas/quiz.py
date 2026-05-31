@@ -70,3 +70,39 @@ class QuizResponse(BaseModel):
     questions: list[QuestionResponse]
 
     model_config = {"from_attributes": True}
+
+
+# ---- Scoring ----
+
+class AnswerSubmission(BaseModel):
+    """One answer submitted by the student."""
+
+    question_id: int
+    answer: str
+
+
+class QuizSubmission(BaseModel):
+    """All answers submitted for a quiz."""
+
+    answers: list[AnswerSubmission]
+
+
+class QuestionResult(BaseModel):
+    """The graded outcome for a single question."""
+
+    question_id: int
+    prompt: str
+    question_type: QuestionType
+    your_answer: str
+    correct_answer: str
+    is_correct: bool
+    explanation: str
+
+
+class ScoreResponse(BaseModel):
+    """The overall result of scoring a quiz."""
+
+    quiz_id: int
+    score: int
+    total: int
+    results: list[QuestionResult]
