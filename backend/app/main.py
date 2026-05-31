@@ -1,19 +1,27 @@
 """
 Entry point for the AI Study Assistant backend API.
 
-This module creates the FastAPI application instance and defines the
-initial routes. As the project grows, feature-specific routes will move
-into the routers/ package and be included from here.
+Creates the FastAPI application, builds the database tables on startup,
+and registers the feature routers.
 """
 
 from fastapi import FastAPI
 
-# Create the FastAPI application instance.
-# The title and version appear in the auto-generated docs at /docs.
+from app.core.database import Base, engine
+from app.models.document import Document  # noqa: F401  (registers the table with Base)
+from app.routers.documents import router as documents_router
+
+# Create any tables that do not yet exist. The model import above must
+# run first so the table is registered with Base before this line.
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(
     title="AI Study Assistant API",
     version="0.1.0",
 )
+
+# Register the documents routes.
+app.include_router(documents_router)
 
 
 @app.get("/")
