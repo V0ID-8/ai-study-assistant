@@ -1,11 +1,12 @@
 """
 Entry point for the AI Study Assistant backend API.
 
-Creates the FastAPI application, builds the database tables on startup,
-and registers the feature routers.
+Creates the FastAPI application, enables CORS for the frontend, builds the
+database tables on startup, and registers the feature routers.
 """
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.database import Base, engine
 from app.models.document import Document  # noqa: F401  (registers the table with Base)
@@ -16,12 +17,21 @@ from app.routers.flashcards import router as flashcards_router
 from app.routers.quizzes import router as quizzes_router
 from app.routers.summaries import router as summaries_router
 
-# Create any tables that do not yet exist (adds decks and flashcards now).
+# Create any tables that do not yet exist.
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="AI Study Assistant API",
     version="0.1.0",
+)
+
+# Allow the Vite dev server to call this API from the browser.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Register the feature routers.
